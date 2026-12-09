@@ -86,9 +86,27 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function addPayment(phone, amount, date) {
+    var customer = findCustomer(phone);
+    if (!customer) return { ok: false, error: "Customer not found" };
+    if (!isWholeRupeesAboveZero(amount)) {
+      return { ok: false, error: "Amount must be whole rupees above 0" };
+    }
+    if (!isValidDate(date)) {
+      return { ok: false, error: "Date must be a real date like 2026-12-09" };
+    }
+    if (amount > getBalance(customer.phone)) {
+      return { ok: false, error: "Payment is more than the balance" };
+    }
+
+    transactions.push({ phone: customer.phone, type: "payment", amount: amount, date: date });
+    return { ok: true };
+  }
+
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
+    addPayment: addPayment,
     getBalance: getBalance
   };
 }
