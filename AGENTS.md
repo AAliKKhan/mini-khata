@@ -25,6 +25,8 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Run tests.html after every logic.js change and report the pass count; never move on or commit with a failing test.
+- Commit and push after each verified task, with a message naming the task and rules (e.g. "Task 2 (R2,R3): addUdhaar + getBalance").
+- Do one task at a time and stop after each task for my check; never bundle the next task in.
+- Error messages must be in short, plain language a shopkeeper understands — no technical jargon.
+- Add new tests only at the bottom of tests.js (never edit T1–T8 or the test tool), and ask me before inventing any behaviour not in the brief.

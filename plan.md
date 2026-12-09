@@ -4,7 +4,7 @@
 (What does each file do?)
 - `index.html`: the page — customer/udhaar/payment forms and the customer list with balances.
 - `logic.js`: the rules only. Pure logic, no page/DOM access and no localStorage. Exposes `createKhata(savedData)`.
-- `ui.js`: buttons/forms wiring, rendering the customer list, showing error messages, and saving/loading data with localStorage (R7).
+- `ui.js`: buttons/forms wiring, rendering the customer list, showing plain-language error messages, strict PK phone check for the form (strip spaces/dashes, require `03` + 9 digits, pass normalized digits to `logic.js`), converting form amounts with `Number(...)`, defaulting dates to today, and saving/loading data with localStorage (R7; unparseable stored JSON → start empty).
 - `client-brief.md`: the client's requirements (R1–R7). Read-only input.
 - `spec.md` / `plan.md` / `tasks.md`: SDD documents — what, how, and in what order.
 - `tests.html` + `test-tool.js` + `tests.js`: test runner and tests T1–T8. Do not change `test-tool.js`, `tests.html`, or T1–T8 in `tests.js`.
@@ -30,10 +30,10 @@
 ## Functions
 (Which function follows which rule?)
 - `createKhata(savedData)` — builds a khata, optionally restored from saved data (R7). Returns the functions below.
-- `addCustomer({ name, phone, limit })` — R1 (required name/phone, whole-rupee limit > 0, phone must be unique). Returns `{ ok: true }` or `{ ok: false, error }` (R6).
-- `addUdhaar(phone, amount, date)` — R2 (whole rupees > 0), R4 (cannot exceed limit; exactly at limit allowed), R6 (refusal changes nothing). Date looks like `"2026-12-09"`.
-- `addPayment(phone, amount, date)` — R2, R5 (cannot exceed current balance), R6.
-- `getBalance(phone)` — R3: udhaar minus payments for that customer; separate per customer.
+- `addCustomer({ name, phone, limit })` — R1: trimmed non-empty name/phone required, phone unique (trimmed exact compare), limit integer number > 0 (strings/floats refused). Returns `{ ok: true }` or `{ ok: false, error }` (R6).
+- `addUdhaar(phone, amount, date)` — known phone required, R2 (integer number > 0), real calendar date required (`YYYY-MM-DD`), R4 (cannot exceed limit; exactly at limit allowed), R6 (refusal changes nothing).
+- `addPayment(phone, amount, date)` — known phone required, R2, real calendar date required, R5 (cannot exceed current balance), R6.
+- `getBalance(phone)` — R3: udhaar minus payments for that customer; separate per customer; unknown phone returns 0.
 - `getData()` — data to save (R7); `ui.js` saves it to localStorage and passes it back to `createKhata(savedData)` on load.
 
 ## How we will test

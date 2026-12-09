@@ -24,7 +24,10 @@ A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes m
 - Duplicate phone number when adding a customer: refuse (R1, R6).
 - Empty name or phone, or a limit that is 0, negative or not a whole number: refuse (R1, R6).
 - Udhaar/payment amount that is 0, negative or not a whole number: refuse (R2, R6).
-- Udhaar or payment for a phone number that has no customer: refuse with a clear message, nothing changes (R6).
+- Udhaar or payment for a phone number that has no customer: refuse with a clear message, nothing changes (R6); `getBalance` for an unknown phone returns 0.
+- Amount/limit given to `logic.js` as a numeric string, float, NaN or Infinity: refuse (R1, R2, R6). The page (`ui.js`) converts form input to numbers before calling `logic.js`.
+- Missing, wrongly formatted or impossible date (e.g. `2026-02-30`) for udhaar/payment: refuse (R6). Dates must be real calendar dates in `YYYY-MM-DD` form.
+- Phone format: `logic.js` accepts any trimmed non-empty phone string (so test phones like `0300-1` work); only the page form enforces a strict Pakistani mobile (`03` + 9 digits, spaces/dashes stripped) before calling `logic.js`.
 - New udhaar that would take the balance above the limit: refuse; exactly at the limit is allowed (R4).
 - Payment larger than the current balance: refuse (R5, R6).
 - Every refusal leaves the saved data and balances unchanged (R6).
@@ -36,3 +39,4 @@ A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes m
 
 ## Change log
 - Version 1: first version
+- Clarifications agreed before coding: integer-number amounts/limits in `logic.js` (UI converts), real `YYYY-MM-DD` calendar dates required, unknown phone refused for adds with balance 0, strict PK phone format enforced in the page form only.
