@@ -48,12 +48,47 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
-  function getBalance() {
-    return 0;
+  function isValidDate(date) {
+    if (typeof date !== "string") return false;
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    if (!match) return false;
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    var day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1) return false;
+    var leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    var daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return day <= daysInMonth[month - 1];
+  }
+
+  function getBalance(phone) {
+    var cleanPhone = trimmedText(phone);
+    var balance = 0;
+    for (var i = 0; i < transactions.length; i++) {
+      if (transactions[i].phone !== cleanPhone) continue;
+      if (transactions[i].type === "udhaar") balance += transactions[i].amount;
+      if (transactions[i].type === "payment") balance -= transactions[i].amount;
+    }
+    return balance;
+  }
+
+  function addUdhaar(phone, amount, date) {
+    var customer = findCustomer(phone);
+    if (!customer) return { ok: false, error: "Customer not found" };
+    if (!isWholeRupeesAboveZero(amount)) {
+      return { ok: false, error: "Amount must be whole rupees above 0" };
+    }
+    if (!isValidDate(date)) {
+      return { ok: false, error: "Date must be a real date like 2026-12-09" };
+    }
+
+    transactions.push({ phone: customer.phone, type: "udhaar", amount: amount, date: date });
+    return { ok: true };
   }
 
   return {
     addCustomer: addCustomer,
+    addUdhaar: addUdhaar,
     getBalance: getBalance
   };
 }
