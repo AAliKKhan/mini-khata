@@ -106,10 +106,22 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function getData() {
+    return {
+      customers: customers.map(function (c) {
+        return { name: c.name, phone: c.phone, limit: c.limit };
+      }),
+      transactions: transactions.map(function (t) {
+        return { phone: t.phone, type: t.type, amount: t.amount, date: t.date };
+      })
+    };
+  }
+
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
     addPayment: addPayment,
-    getBalance: getBalance
+    getBalance: getBalance,
+    getData: getData
   };
 }

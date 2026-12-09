@@ -34,3 +34,6 @@ test("T9 (R6) Unknown phone udhaar/payment refused, balance 0", () => {
 test("T10 (R2, R6) String/float amounts and impossible dates refused, balance unchanged", () => {
   const k = shop(); k.addUdhaar("0300-1", 1000, "2026-12-01"); refused(k.addUdhaar("0300-1", "500", "2026-12-02"), "String amount"); refused(k.addPayment("0300-1", 10.5, "2026-12-02"), "Float amount"); refused(k.addUdhaar("0300-1", 100, "2026-02-30"), "Impossible date"); equal(k.getBalance("0300-1"), 1000, "Balance");
 });
+test("T11 (R7) getData/restore round-trip keeps balances", () => {
+  const k = shop(); k.addUdhaar("0300-1", 1500, "2026-12-01"); k.addPayment("0300-1", 500, "2026-12-02"); const restored = createKhata(k.getData()); equal(restored.getBalance("0300-1"), 1000, "Restored balance"); equal(restored.getData().customers.length, 1, "Restored customers");
+});
