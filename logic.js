@@ -81,6 +81,9 @@ function createKhata(savedData) {
     if (!isValidDate(date)) {
       return { ok: false, error: "Date must be a real date like 2026-12-09" };
     }
+    if (getBalance(customer.phone) + amount > customer.limit) {
+      return { ok: false, error: "This udhaar is above the customer's limit" };
+    }
 
     transactions.push({ phone: customer.phone, type: "udhaar", amount: amount, date: date });
     return { ok: true };
