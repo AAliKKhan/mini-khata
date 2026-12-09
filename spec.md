@@ -1,0 +1,38 @@
+# spec.md: WHAT we are building
+
+## Goal
+A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes mistakes. Mini Khata is a simple web page that replaces the paper khata: it shows who owes how much, keeps each customer's balance separate, and still remembers the data after the page is refreshed.
+
+## Features
+- Add a customer (name, phone, udhaar limit)
+- Add udhaar for a customer
+- Receive a payment from a customer
+- Show every customer with their balance
+
+## Rules
+(Use the same numbers as client-brief.md.)
+- R1: A customer needs a name, a phone number and an udhaar limit (whole rupees, above 0). Two customers cannot have the same phone number.
+- R2: Udhaar and payment amounts are whole rupees, more than 0.
+- R3: Balance = all udhaar minus all payments. Each customer has a separate balance.
+- R4: New udhaar cannot take the balance above the limit. Exactly at the limit is allowed.
+- R5: A payment cannot be more than the balance.
+- R6: If something is refused, nothing changes and the page shows a clear message.
+- R7: The data is still there after refreshing the page.
+
+## Edge cases
+(What can go wrong? What should the app do then?)
+- Duplicate phone number when adding a customer: refuse (R1, R6).
+- Empty name or phone, or a limit that is 0, negative or not a whole number: refuse (R1, R6).
+- Udhaar/payment amount that is 0, negative or not a whole number: refuse (R2, R6).
+- Udhaar or payment for a phone number that has no customer: refuse with a clear message, nothing changes (R6).
+- New udhaar that would take the balance above the limit: refuse; exactly at the limit is allowed (R4).
+- Payment larger than the current balance: refuse (R5, R6).
+- Every refusal leaves the saved data and balances unchanged (R6).
+
+## Not included
+(What are we NOT building?)
+- Login, online payment, SMS (from client-brief.md).
+- Editing or deleting customers, sending reminders, multiple shops/users, or any backend/server.
+
+## Change log
+- Version 1: first version
