@@ -68,10 +68,16 @@
     });
   }
 
+  function renderTotal() {
+    document.getElementById("total-outstanding").textContent =
+      "Total outstanding: Rs " + khata.getTotalOutstanding();
+  }
+
   function render() {
     fillCustomerSelect(document.getElementById("udhaar-phone"));
     fillCustomerSelect(document.getElementById("payment-phone"));
     renderCustomers();
+    renderTotal();
   }
 
   function handleResult(result, successText) {

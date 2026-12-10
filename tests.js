@@ -37,3 +37,12 @@ test("T10 (R2, R6) String/float amounts and impossible dates refused, balance un
 test("T11 (R7) getData/restore round-trip keeps balances", () => {
   const k = shop(); k.addUdhaar("0300-1", 1500, "2026-12-01"); k.addPayment("0300-1", 500, "2026-12-02"); const restored = createKhata(k.getData()); equal(restored.getBalance("0300-1"), 1000, "Restored balance"); equal(restored.getData().customers.length, 1, "Restored customers");
 });
+test("T12 (R8) Total outstanding is the sum of all balances, 0 with no customers", () => {
+  const empty = createKhata(); equal(empty.getTotalOutstanding(), 0, "Empty shop");
+  const k = shop(); equal(k.getTotalOutstanding(), 0, "No udhaar yet");
+  k.addUdhaar("0300-1", 1500, "2026-12-01"); k.addPayment("0300-1", 500, "2026-12-02");
+  accepted(k.addCustomer({ name: "Sara", phone: "0300-2", limit: 3000 })); k.addUdhaar("0300-2", 200, "2026-12-01");
+  equal(k.getTotalOutstanding(), 1200, "Total = 1000 + 200");
+  refused(k.addUdhaar("0300-2", 5000, "2026-12-02"), "Over limit");
+  equal(k.getTotalOutstanding(), 1200, "Refusal did not change the total");
+});

@@ -106,6 +106,14 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function getTotalOutstanding() {
+    var total = 0;
+    for (var i = 0; i < customers.length; i++) {
+      total += getBalance(customers[i].phone);
+    }
+    return total;
+  }
+
   function getData() {
     return {
       customers: customers.map(function (c) {
@@ -122,6 +130,7 @@ function createKhata(savedData) {
     addUdhaar: addUdhaar,
     addPayment: addPayment,
     getBalance: getBalance,
+    getTotalOutstanding: getTotalOutstanding,
     getData: getData
   };
 }
