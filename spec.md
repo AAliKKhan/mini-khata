@@ -18,6 +18,7 @@ A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes m
 - R5: A payment cannot be more than the balance.
 - R6: If something is refused, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: The page must show a total of all outstanding udhaar (the sum of every customer's balance).
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -31,6 +32,8 @@ A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes m
 - New udhaar that would take the balance above the limit: refuse; exactly at the limit is allowed (R4).
 - Payment larger than the current balance: refuse (R5, R6).
 - Every refusal leaves the saved data and balances unchanged (R6).
+- No customers yet: the total outstanding is 0 and the page shows it (R8).
+- A refusal (over-limit, over-payment, bad input) never changes the total outstanding, because it never changes any balance (R6, R8).
 
 ## Not included
 (What are we NOT building?)
@@ -40,3 +43,4 @@ A small shop owner in Karachi keeps udhaar (credit) in a paper khata and makes m
 ## Change log
 - Version 1: first version
 - Clarifications agreed before coding: integer-number amounts/limits in `logic.js` (UI converts), real `YYYY-MM-DD` calendar dates required, unknown phone refused for adds with balance 0, strict PK phone format enforced in the page form only.
+- Version 2: client change — R8: the page must show a total of all outstanding udhaar.
